@@ -39,3 +39,8 @@ int Piece::getCol() const
 {
 	return _col;
 }
+
+Board* Piece::getBoard() const
+{
+	return _board;
+}

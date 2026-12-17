@@ -35,7 +35,7 @@ public:
 	void switchTurn();
 	bool isThreatend(int row, int col); //TBD
 
-	Piece* getSquare(int row, int col) const;
+	Piece* getPiece(int row, int col) const;
 	int getBoardLen() const;
 	int getTurn() const;
 

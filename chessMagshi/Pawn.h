@@ -9,7 +9,7 @@ public:
 	~Pawn(); //TBD
 
 	bool canMove(int dstCol, int dstRow); //TBD
-	bool isThreatening(int dstCol, int dstRow); //TBD
+	bool isThreatening(int dstCol, int dstRow) const; //TBD: in progress
 
 	bool getMoved() const;
 

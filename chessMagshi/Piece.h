@@ -10,13 +10,14 @@ public:
 	Piece(char sign, int row, int col, Board *board);
 	~Piece(); //TBD
 
-	virtual bool canMove(int dstCol, int dstRow) = 0; 
-	virtual bool isThreatening(int dstCol, int dstRow) = 0;
+	virtual bool canMove(int dstCol, int dstRow) const = 0; 
+	virtual bool isThreatening(int dstCol, int dstRow) const = 0;
 
 	char getSign() const;
 	int getPlayer() const;
 	int getRow() const;
 	int getCol() const;
+	Board* getBoard() const;
 
 private:
 	char _sign;

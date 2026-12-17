@@ -34,7 +34,7 @@ bool Board::isThreatend(int row, int col)
 	return false;
 }
 
-Piece* Board::getSquare(int row, int col) const
+Piece* Board::getPiece(int row, int col) const
 {
 	return _board[row][col];
 }
