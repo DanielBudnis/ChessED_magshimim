@@ -6,10 +6,10 @@ class Pawn : public Piece
 {
 public:
 	Pawn();
-	~Pawn();
+	~Pawn(); //TBD
 
-	bool canMove(int dstCol, int dstRow);
-	bool isThreatening(int dstCol, int dstRow);
+	bool canMove(int dstCol, int dstRow); //TBD
+	bool isThreatening(int dstCol, int dstRow); //TBD
 
 	bool getMoved() const;
 

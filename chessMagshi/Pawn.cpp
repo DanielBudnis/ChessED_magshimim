@@ -2,6 +2,7 @@
 
 Pawn::Pawn()
 {
+	_wasMoved = false;
 }
 
 Pawn::~Pawn()
@@ -20,5 +21,5 @@ bool Pawn::isThreatening(int dstCol, int dstRow)
 
 bool Pawn::getMoved() const
 {
-	return false;
+	return _wasMoved;
 }

@@ -4,16 +4,36 @@
 
 #define BOARD_LEN 8
 
+enum Player
+{
+	Black = 0,
+	White = 1
+};
+
+enum BoardCol
+{
+	a = 1,
+	b,
+	c,
+	d,
+	e,
+	f,
+	g,
+	h
+};
+
+class Piece;
+
 class Board
 {
 public:
-	Board();
-	~Board();
+	Board(); //TBD
+	~Board(); //TBD
 
-	void move(int srcRow, int srcCol, int dstRow, int dstCol);
-	std::string prepMsg() const;
+	void move(int srcRow, int srcCol, int dstRow, int dstCol); //TBD
+	std::string prepMsg() const; //TBD
 	void switchTurn();
-	bool isThreatend(int row, int col);
+	bool isThreatend(int row, int col); //TBD
 
 	Piece* getSquare(int row, int col) const;
 	int getBoardLen() const;

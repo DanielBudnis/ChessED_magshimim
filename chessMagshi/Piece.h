@@ -2,13 +2,15 @@
 
 #include "Board.h"
 
+class Board;
+
 class Piece
 {
 public:
-	Piece();
-	~Piece();
+	Piece(); //TBD
+	~Piece(); //TBD
 
-	virtual bool canMove(int dstCol, int dstRow) = 0;
+	virtual bool canMove(int dstCol, int dstRow) = 0; 
 	virtual bool isThreatening(int dstCol, int dstRow) = 0;
 
 	char getSign() const;

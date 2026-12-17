@@ -19,6 +19,14 @@ std::string Board::prepMsg() const
 
 void Board::switchTurn()
 {
+	if (_turn == Black)
+	{
+		_turn = White;
+	}
+	else
+	{
+		_turn = Black;
+	}
 }
 
 bool Board::isThreatend(int row, int col)
@@ -28,15 +36,15 @@ bool Board::isThreatend(int row, int col)
 
 Piece* Board::getSquare(int row, int col) const
 {
-	return nullptr;
+	return _board[row][col];
 }
 
 int Board::getBoardLen() const
 {
-	return 0;
+	return BOARD_LEN;
 }
 
 int Board::getTurn() const
 {
-	return 0;
+	return _turn;
 }
