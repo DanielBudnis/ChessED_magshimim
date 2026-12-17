@@ -1,7 +1,11 @@
 #include "Piece.h"
 
-Piece::Piece()
+Piece::Piece(char sign, int row, int col, Board* board)
 {
+	_sign = sign;
+	_row = row;
+	_col = col;
+	_board = board;
 }
 
 Piece::~Piece()

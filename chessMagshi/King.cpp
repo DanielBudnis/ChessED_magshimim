@@ -1,6 +1,6 @@
 #include "King.h"
 
-King::King()
+King::King(int player, int row, int col, Board* board) : Piece((player == White) ? 'k' : 'K', row, col, board)
 {
 }
 

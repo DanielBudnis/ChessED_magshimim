@@ -5,7 +5,7 @@
 class Pawn : public Piece
 {
 public:
-	Pawn();
+	Pawn(int player, int row, int col, Board* board);
 	~Pawn(); //TBD
 
 	bool canMove(int dstCol, int dstRow); //TBD

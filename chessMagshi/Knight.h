@@ -5,7 +5,7 @@
 class Knight : public Piece
 {
 public:
-	Knight();
+	Knight(int player, int row, int col, Board* board);
 	~Knight();
 
 	bool canMove(int dstCol, int dstRow);

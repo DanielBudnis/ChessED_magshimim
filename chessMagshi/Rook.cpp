@@ -1,6 +1,6 @@
 #include "Rook.h"
 
-Rook::Rook()
+Rook::Rook(int player, int row, int col, Board* board) : Piece((player == White) ? 'r' : 'R', row, col, board)
 {
 }
 

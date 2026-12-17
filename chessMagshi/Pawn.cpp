@@ -1,6 +1,6 @@
 #include "Pawn.h"
 
-Pawn::Pawn()
+Pawn::Pawn(int player, int row, int col, Board* board) : Piece((player == White) ? 'p' : 'P', row, col, board)
 {
 	_wasMoved = false;
 }

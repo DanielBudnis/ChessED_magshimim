@@ -5,7 +5,7 @@
 class Bishop : public Piece
 {
 public:
-	Bishop();
+	Bishop(int player, int row, int col, Board* board);
 	~Bishop();
 
 	bool canMove(int dstCol, int dstRow);

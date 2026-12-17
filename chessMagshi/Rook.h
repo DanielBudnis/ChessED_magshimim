@@ -5,7 +5,7 @@
 class Rook : public Piece
 {
 public:
-	Rook();
+	Rook(int player, int row, int col, Board* board);
 	~Rook();
 
 	bool canMove(int dstCol, int dstRow);

@@ -1,6 +1,6 @@
 #include "Knight.h"
 
-Knight::Knight()
+Knight::Knight(int player, int row, int col, Board* board) : Piece((player == White) ? 'n' : 'N', row, col, board)
 {
 }
 

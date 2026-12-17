@@ -7,7 +7,7 @@ class Board;
 class Piece
 {
 public:
-	Piece(); //TBD
+	Piece(char sign, int row, int col, Board *board);
 	~Piece(); //TBD
 
 	virtual bool canMove(int dstCol, int dstRow) = 0; 
