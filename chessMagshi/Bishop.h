@@ -11,5 +11,5 @@ public:
 	virtual bool canMove(int dstCol, int dstRow) const override;
 	virtual bool isThreatening(int dstCol, int dstRow)  const override;
 
-	bool isInLoS(int dstCol, int dstRow) const; //is in line of sight
+	bool isDiagonal(int dstCol, int dstRow) const;
 };
