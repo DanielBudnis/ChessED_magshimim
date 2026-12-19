@@ -1,6 +1,12 @@
 #pragma once
 #include <ostream>
 #include "Piece.h"
+#include "Pawn.h"
+#include "Rook.h"
+#include "Bishop.h"
+#include "Knight.h"
+#include "King.h"
+#include "Queen.h"
 
 #define BOARD_LEN 8
 
