@@ -10,7 +10,7 @@ public:
 	Piece(char sign, int row, int col, Board *board);
 	virtual ~Piece(); //TBD
 
-	virtual bool canMove(int dstCol, int dstRow) const = 0; 
+	virtual bool canMove(int dstCol, int dstRow) const; 
 	virtual bool isThreatening(int dstCol, int dstRow) const = 0;
 	bool isInBounds(int col, int row) const;
 

@@ -12,6 +12,16 @@ Piece::~Piece()
 {
 }
 
+bool Piece::canMove(int dstCol, int dstRow) const
+{
+	if (isThreatening(dstCol, dstRow) && getBoard()->getPiece(dstRow, dstCol)->getPlayer() != getPlayer())
+	{
+		return true;
+	}
+
+	return false;
+}
+
 bool Piece::isInBounds(int col, int row) const
 {
 	if (col > h || col < a || row > 8 || row < 1)

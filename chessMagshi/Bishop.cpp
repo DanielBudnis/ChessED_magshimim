@@ -21,6 +21,7 @@ bool Bishop::isDiagonal(int dstCol, int dstRow) const
 
 bool Bishop::canMove(int dstCol, int dstRow) const
 {
+
 	return false;
 }
 
@@ -53,7 +54,7 @@ bool Bishop::isThreatening(int dstCol, int dstRow) const
 		for (i; i * rMod <= deltaRow * rMod; i++)
 		{
 			//checking if there is a piece at target location
-			if (getBoard()->getPiece(dstRow + i * rMod, dstCol + i * cMod) != nullptr)
+			if (getBoard()->getPiece(getRow() + i * rMod, getCol() + i * cMod) != nullptr)
 			{
 				return false;
 			}
