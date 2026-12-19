@@ -12,6 +12,7 @@ public:
 
 	virtual bool canMove(int dstCol, int dstRow) const = 0; 
 	virtual bool isThreatening(int dstCol, int dstRow) const = 0;
+	bool isInBounds(int col, int row) const;
 
 	char getSign() const;
 	int getPlayer() const;

@@ -12,6 +12,16 @@ Piece::~Piece()
 {
 }
 
+bool Piece::isInBounds(int col, int row) const
+{
+	if (col > h || col < a || row > 8 || row < 1)
+	{
+		return false;
+	}
+
+	return true;
+}
+
 char Piece::getSign() const
 {
 	return _sign;
