@@ -8,6 +8,19 @@ Bishop::~Bishop()
 {
 }
 
+bool Bishop::isInLoS(int dstCol, int dstRow) const
+{
+	//checking if is diagonal
+	if (dstRow - getRow() == dstCol - getCol())
+	{
+
+	}
+
+
+
+	return false;
+}
+
 bool Bishop::canMove(int dstCol, int dstRow) const
 {
 	return false;
