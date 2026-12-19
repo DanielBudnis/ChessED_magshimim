@@ -12,6 +12,12 @@ Piece::~Piece()
 {
 }
 
+bool Piece::canMove(int dstCol, int dstRow) const
+{
+	Piece* temp = getBoard()->getPiece(dstCol, dstRow);
+	return isThreatening(dstCol, dstRow) && (!temp || temp->getCol() != getCol());
+}
+
 bool Piece::isInBounds(int col, int row) const
 {
 	if (col > h || col < a || row > 8 || row < 1)
@@ -31,11 +37,11 @@ int Piece::getPlayer() const //not sure if capitol letter is black or white
 {
 	if (_sign >= 'A' && _sign <= 'Z')
 	{
-		return Black; 
+		return BLACK; 
 	}
 	else 
 	{
-		return White;
+		return BLACK;
 	}
 	return 0;
 }
