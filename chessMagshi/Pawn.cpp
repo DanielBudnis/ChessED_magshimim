@@ -29,9 +29,9 @@ bool Pawn::isThreatening(int dstCol, int dstRow) const
 	int mod;
 
 	//checking in range
-	if (dstCol > h || dstCol < a || dstRow > 8 || dstRow < 1)
+	if (!isInBounds(dstCol, dstRow))
 	{
-		return ans;
+		return false;
 	}
 
 	//setting row add/sub modifier based off player 
