@@ -2,15 +2,62 @@
 
 Board::Board()
 {
+    // Initialize every square as empty
+    for (int row = 0; row < 8; row++)
+    {
+        for (int col = 0; col < 8; col++)
+        {
+            _board[row][col] = nullptr;
+        }
+    }
+
+    // Black pieces
+    _board[7][0] = new Rook(BLACK, 7, 0, this);
+    _board[7][1] = new Knight(BLACK, 7, 1, this);
+    _board[7][2] = new Bishop(BLACK, 7, 2, this);
+    _board[7][3] = new Queen(BLACK, 7, 3, this);
+    _board[7][4] = new King(BLACK, 7, 4, this);
+    _board[7][5] = new Bishop(BLACK, 7, 5, this);
+    _board[7][6] = new Knight(BLACK, 7, 6, this);
+    _board[7][7] = new Rook(BLACK, 7, 7, this);
+
+    // Black pawns
+    for (int col = 0; col < 8; col++)
+        _board[1][col] = new Pawn(BLACK, 1, col, this);
+
+    // White pawns
+    for (int col = 0; col < 8; col++)
+        _board[6][col] = new Pawn(WHITE, 6, col, this);
+
+    // White pieces
+    _board[0][0] = new Rook(WHITE, 0, 0, this);
+    _board[0][1] = new Knight(WHITE, 0, 1, this);
+    _board[0][2] = new Bishop(WHITE, 0, 2, this);
+    _board[0][3] = new Queen(WHITE, 0, 3, this);
+    _board[0][4] = new King(WHITE, 0, 4, this);
+    _board[0][5] = new Bishop(WHITE, 0, 5, this);
+    _board[0][6] = new Knight(WHITE, 0, 6, this);
+    _board[0][7] = new Rook(WHITE, 0, 7, this);
+
+    _turn = WHITE;
+    _Bking = _board[7][4];
+    _Wking = _board[0][4];
 }
 
 Board::~Board()
 {
+    for (int row = 0; row < 8; row++)
+    {
+        for (int col = 0; col < 8; col++)
+        {
+            delete _board[row][col];
+            _board[row][col] = nullptr;
+        }
+    }
 }
 
 void Board::move(int srcRow, int srcCol, int dstRow, int dstCol)
 {
-	Piece* temp = getPiece(srcRow, srcCol);
 }
 
 std::string Board::prepMsg() const
