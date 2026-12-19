@@ -37,7 +37,7 @@ int Piece::getPlayer() const //not sure if capitol letter is black or white
 {
 	if (_sign >= 'A' && _sign <= 'Z')
 	{
-		return BLACK; 
+		return WHITE; 
 	}
 	else 
 	{
