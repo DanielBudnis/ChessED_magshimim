@@ -15,7 +15,7 @@ Piece::~Piece()
 bool Piece::canMove(int dstCol, int dstRow) const
 {
 	Piece* temp = getBoard()->getPiece(dstCol, dstRow);
-	return isThreatening(dstCol, dstRow) && (!temp || temp->getCol() != getCol());
+	return isThreatening(dstCol, dstRow) && (!temp || temp->getCol() != getCol()) && (temp->getPlayer() != getPlayer());
 }
 
 bool Piece::isInBounds(int col, int row) const

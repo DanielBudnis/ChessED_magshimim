@@ -19,12 +19,6 @@ bool Bishop::isDiagonal(int dstCol, int dstRow) const
 	return false;
 }
 
-bool Bishop::canMove(int dstCol, int dstRow) const
-{
-
-	return false;
-}
-
 //checks if the path is clear
 bool Bishop::isThreatening(int dstCol, int dstRow) const
 {
