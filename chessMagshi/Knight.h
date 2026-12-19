@@ -8,6 +8,5 @@ public:
 	Knight(int player, int row, int col, Board* board);
 	virtual ~Knight();
 
-	virtual bool canMove(int dstCol, int dstRow) const;
 	virtual bool isThreatening(int dstCol, int dstRow) const override;
 };

@@ -8,12 +8,6 @@ Knight::~Knight()
 {
 }
 
-bool Knight::canMove(int dstCol, int dstRow) const
-{
-	Piece* temp = getBoard()->getPiece(dstCol, dstRow);
-	return isThreatening(dstCol, dstRow) && (!temp || temp->getCol() != getCol());
-}
-
 bool Knight::isThreatening(int dstCol, int dstRow) const
 {
 	int deltaX = std::abs(getCol() - dstCol);

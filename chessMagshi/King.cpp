@@ -8,12 +8,10 @@ King::~King()
 {
 }
 
-bool King::canMove(int dstCol, int dstRow) const
-{
-	return false;
-}
-
 bool King::isThreatening(int dstCol, int dstRow) const
 {
-	return false;
+	int deltaX = std::abs(getCol() - dstCol);
+	int deltaY = std::abs(getRow() - dstRow);
+
+	return isInBounds(dstCol, dstCol) && deltaX + deltaY >= 2 && deltaX != 2 && deltaY != 2;
 }
