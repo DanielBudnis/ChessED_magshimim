@@ -8,12 +8,12 @@ Rook::~Rook()
 {
 }
 
-bool Rook::canMove(int dstCol, int dstRow)
+bool Rook::canMove(int dstCol, int dstRow) const
 {
 	return false;
 }
 
-bool Rook::isThreatening(int dstCol, int dstRow)
+bool Rook::isThreatening(int dstCol, int dstRow) const
 {
 	return false;
 }

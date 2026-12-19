@@ -2,12 +2,12 @@
 
 #include "Piece.h"
 
-class Knight : public Piece
+class Knight : virtual public Piece
 {
 public:
 	Knight(int player, int row, int col, Board* board);
-	~Knight();
+	virtual ~Knight();
 
-	bool canMove(int dstCol, int dstRow);
-	bool isThreatening(int dstCol, int dstRow);
+	virtual bool canMove(int dstCol, int dstRow) const override;
+	virtual bool isThreatening(int dstCol, int dstRow) const override;
 };

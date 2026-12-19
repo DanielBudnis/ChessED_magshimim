@@ -6,7 +6,7 @@ class Bishop : public Piece
 {
 public:
 	Bishop(int player, int row, int col, Board* board);
-	~Bishop();
+	virtual ~Bishop();
 
 	virtual bool canMove(int dstCol, int dstRow) const override;
 	virtual bool isThreatening(int dstCol, int dstRow)  const override;

@@ -8,12 +8,12 @@ Knight::~Knight()
 {
 }
 
-bool Knight::canMove(int dstCol, int dstRow)
+bool Knight::canMove(int dstCol, int dstRow) const
 {
 	return false;
 }
 
-bool Knight::isThreatening(int dstCol, int dstRow)
+bool Knight::isThreatening(int dstCol, int dstRow) const
 {
 	return false;
 }

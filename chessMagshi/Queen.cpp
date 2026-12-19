@@ -8,12 +8,12 @@ Queen::~Queen()
 {
 }
 
-bool Queen::canMove(int dstCol, int dstRow)
+bool Queen::canMove(int dstCol, int dstRow) const
 {
 	return false;
 }
 
-bool Queen::isThreatening(int dstCol, int dstRow)
+bool Queen::isThreatening(int dstCol, int dstRow) const
 {
 	return false;
 }

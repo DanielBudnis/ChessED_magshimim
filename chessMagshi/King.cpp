@@ -8,12 +8,12 @@ King::~King()
 {
 }
 
-bool King::canMove(int dstCol, int dstRow)
+bool King::canMove(int dstCol, int dstRow) const
 {
 	return false;
 }
 
-bool King::isThreatening(int dstCol, int dstRow)
+bool King::isThreatening(int dstCol, int dstRow) const
 {
 	return false;
 }
