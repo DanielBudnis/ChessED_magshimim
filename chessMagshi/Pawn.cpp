@@ -9,7 +9,7 @@ Pawn::~Pawn()
 {
 }
 
-bool Pawn::canMove(int dstCol, int dstRow)
+bool Pawn::canMove(int dstCol, int dstRow) const
 {
 	return false;
 }

@@ -12,14 +12,7 @@ enum Player
 
 enum BoardCol
 {
-	a = 1,
-	b,
-	c,
-	d,
-	e,
-	f,
-	g,
-	h
+	a = 1, b, c, d, e, f, g, h
 };
 
 class Piece;
@@ -28,7 +21,7 @@ class Board
 {
 public:
 	Board(); //TBD
-	~Board(); //TBD
+	virtual ~Board(); //TBD
 
 	void move(int srcRow, int srcCol, int dstRow, int dstCol); //TBD
 	std::string prepMsg() const; //TBD

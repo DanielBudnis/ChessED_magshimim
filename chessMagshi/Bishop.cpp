@@ -8,12 +8,12 @@ Bishop::~Bishop()
 {
 }
 
-bool Bishop::canMove(int dstCol, int dstRow)
+bool Bishop::canMove(int dstCol, int dstRow) const
 {
 	return false;
 }
 
-bool Bishop::isThreatening(int dstCol, int dstRow)
+bool Bishop::isThreatening(int dstCol, int dstRow) const
 {
 	return false;
 }

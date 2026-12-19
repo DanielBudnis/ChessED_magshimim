@@ -8,7 +8,7 @@ class Piece
 {
 public:
 	Piece(char sign, int row, int col, Board *board);
-	~Piece(); //TBD
+	virtual ~Piece(); //TBD
 
 	virtual bool canMove(int dstCol, int dstRow) const = 0; 
 	virtual bool isThreatening(int dstCol, int dstRow) const = 0;

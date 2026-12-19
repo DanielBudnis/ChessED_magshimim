@@ -10,6 +10,7 @@ Board::~Board()
 
 void Board::move(int srcRow, int srcCol, int dstRow, int dstCol)
 {
+
 }
 
 std::string Board::prepMsg() const
