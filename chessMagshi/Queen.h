@@ -1,13 +1,14 @@
 #pragma once
 
-#include "Piece.h"
+#include "Rook.h"
+#include "Bishop.h"
 
-class Queen : public Piece
+class Queen : public Rook, public Bishop
 {
 public:
 	Queen(int player, int row, int col, Board* board);
-	~Queen();
+	virtual ~Queen();
 
-	bool canMove(int dstCol, int dstRow);
-	bool isThreatening(int dstCol, int dstRow);
+	virtual bool canMove(int dstCol, int dstRow) const override;
+	virtual bool isThreatening(int dstCol, int dstRow) const override;
 };

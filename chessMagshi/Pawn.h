@@ -2,14 +2,14 @@
 
 #include "Piece.h"
 
-class Pawn : public Piece
+class Pawn : virtual public Piece
 {
 public:
 	Pawn(int player, int row, int col, Board* board);
 	~Pawn(); //TBD
 
-	bool canMove(int dstCol, int dstRow); //TBD
-	bool isThreatening(int dstCol, int dstRow) const; //TBD: in progress
+	virtual bool canMove(int dstCol, int dstRow) const override; //TBD
+	virtual bool isThreatening(int dstCol, int dstRow) const override ; //TBD: in progress
 
 	bool getMoved() const;
 
