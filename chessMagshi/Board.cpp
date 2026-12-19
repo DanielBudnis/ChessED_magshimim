@@ -20,13 +20,13 @@ std::string Board::prepMsg() const
 
 void Board::switchTurn()
 {
-	if (_turn == Black)
+	if (_turn == BLACK)
 	{
-		_turn = White;
+		_turn = WHITE;
 	}
 	else
 	{
-		_turn = Black;
+		_turn = BLACK;
 	}
 }
 
