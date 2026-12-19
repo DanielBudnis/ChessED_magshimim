@@ -8,6 +8,6 @@ public:
 	Rook(int player, int row, int col, Board* board);
 	~Rook();
 
-	virtual bool canMove(int dstCol, int dstRow) const override;
+	virtual bool canMove(int dstCol, int dstRow) const;
 	virtual bool isThreatening(int dstCol, int dstRow) const override;
 };
