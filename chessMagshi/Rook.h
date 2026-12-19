@@ -10,4 +10,6 @@ public:
 
 	virtual bool canMove(int dstCol, int dstRow) const;
 	virtual bool isThreatening(int dstCol, int dstRow) const override;
+
+	bool isStraight(int dstCol, int dstRow) const;
 };
