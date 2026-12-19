@@ -1,6 +1,6 @@
 #include "Pawn.h"
 
-Pawn::Pawn(int player, int row, int col, Board* board) : Piece((player == White) ? 'p' : 'P', row, col, board)
+Pawn::Pawn(int player, int row, int col, Board* board) : Piece((player == WHITE) ? 'p' : 'P', row, col, board)
 {
 	_wasMoved = false;
 }
@@ -11,6 +11,15 @@ Pawn::~Pawn()
 
 bool Pawn::canMove(int dstCol, int dstRow) const
 {
+	int deltaX = std::abs(getCol() - dstCol);
+	int deltaY = getRow() - dstRow;
+
+	if (!isInBounds(dstCol, dstRow)) return false;
+	else if (deltaX) return false;
+	else if ((deltaY >= 0 && getCol() == WHITE) || (deltaY <= 0)) return false;
+	else if (getMoved()) if (std::abs(deltaY) <= 2) return true;
+	else if (std::abs(deltaY) == 1) return true;
+
 	return false;
 }
 
@@ -26,7 +35,7 @@ bool Pawn::isThreatening(int dstCol, int dstRow) const
 	}
 
 	//setting row add/sub modifier based off player 
-	if (getPlayer() == White)
+	if (getPlayer() == WHITE)
 	{
 		mod = 1;
 	}
