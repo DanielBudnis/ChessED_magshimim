@@ -33,7 +33,7 @@ char Piece::getSign() const
 	return _sign;
 }
 
-int Piece::getPlayer() const //not sure if capitol letter is black or white
+int Piece::getPlayer() const
 {
 	if (_sign >= 'A' && _sign <= 'Z')
 	{

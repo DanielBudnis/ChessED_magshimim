@@ -6,8 +6,8 @@
 
 enum Player
 {
-	Black = 0,
-	White = 1
+	BLACK = 0,
+	WHITE = 1
 };
 
 enum BoardCol
