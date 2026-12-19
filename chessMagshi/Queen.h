@@ -3,7 +3,7 @@
 #include "Rook.h"
 #include "Bishop.h"
 
-class Queen : public Rook, public Bishop
+class Queen : virtual public Rook, virtual public Bishop
 {
 public:
 	Queen(int player, int row, int col, Board* board);

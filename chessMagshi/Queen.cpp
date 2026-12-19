@@ -10,5 +10,5 @@ Queen::~Queen()
 
 bool Queen::isThreatening(int dstCol, int dstRow) const
 {
-	return false;
+	return Rook::isThreatening(dstCol, dstRow) || Bishop::isThreatening(dstCol, dstRow);
 }
