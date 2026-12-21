@@ -1,7 +1,7 @@
 #include "Board.h"
 #include "Queen.h"
 
-Queen::Queen(int player, int row, int col, Board* board) : Piece((player == WHITE) ? 'q' : 'Q', row, col, board), Rook((player == WHITE) ? 'q' : 'Q', row, col, board), Bishop((player == WHITE) ? 'q' : 'Q', row, col, board)
+Queen::Queen(int player, int row, int col, Board* board) : Piece((player == WHITE) ? 'Q' : 'q', row, col, board), Rook((player == WHITE) ? 'Q' : 'q', row, col, board), Bishop((player == WHITE) ? 'Q' : 'q', row, col, board)
 {
 }
 

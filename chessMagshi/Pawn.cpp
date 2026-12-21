@@ -1,7 +1,7 @@
 #include "Board.h"
 #include "Pawn.h"
 
-Pawn::Pawn(int player, int row, int col, Board* board) : Piece((player == WHITE) ? 'p' : 'P', row, col, board)
+Pawn::Pawn(int player, int row, int col, Board* board) : Piece((player == WHITE) ? 'P' : 'p', row, col, board)
 {
 	_wasMoved = false;
 }

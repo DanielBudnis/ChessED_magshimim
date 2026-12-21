@@ -59,51 +59,62 @@ Board::~Board()
 
 int Board::move(int srcRow, int srcCol, int dstRow, int dstCol)
 {
-    if (getPiece(srcRow, srcCol) == nullptr)
+    Piece* piece = getPiece(srcRow, srcCol);
+    if (piece == nullptr)
     {
         std::cout << "null" << std::endl;
         return 0;
     }
 
-    std::cout << getPiece(srcRow, srcCol)->getPlayer() << std::endl;
+    int player = piece->getPlayer();
+    std::cout << player << std::endl;
 
-    if (getPiece(srcRow, srcCol) && _turn != getPiece(srcRow, srcCol)->getPlayer())
+    if (_turn != player)
     {
         std::cout << "wrong turn" << std::endl;
         return 0;
     }
 
-    if (getPiece(srcRow, srcCol)->canMove(dstRow, dstCol))
+    Piece* dstPiece = getPiece(dstRow, dstCol);
+    if (dstPiece != nullptr && dstPiece->getPlayer() == player)
     {
-        std::cout << "in func" << std::endl;
+        std::cout << "same color" << std::endl;
+        return 0;
+    }
 
-        _board[dstRow][dstCol] = _board[srcRow][srcCol];
-        _board[dstRow][dstCol]->setCoor(dstRow, dstCol);
-        _board[srcRow][srcCol] = nullptr;
+    if (!piece->canMove(dstRow, dstCol))
+    {
+        std::cout << "invalid move" << std::endl;
+        return 0;
+    }
 
-        //checking if king is threatened, then resetting 
-        if (_turn == WHITE && isThreatend(_Wking->getCol(), _Wking->getRow(), BLACK) || _turn == BLACK && isThreatend(_Bking->getCol(), _Bking->getRow(), WHITE))
-        {
-            _board[srcRow][srcCol] = _board[dstRow][dstCol];
-            _board[srcRow][srcCol]->setCoor(srcRow, srcCol);
-            _board[dstRow][dstCol] = nullptr;
+    _board[dstRow][dstCol] = piece;
+    _board[srcRow][srcCol] = nullptr;
+    piece->setCoor(dstRow, dstCol);
 
-            std::cout << "king under threat" << std::endl;
-            return 0;
-        }
+    Piece* myKing = (player == WHITE) ? _Wking : _Bking;
+    Piece* oppKing = (player == WHITE) ? _Bking : _Wking;
 
-        //checking if opposing king is threatened
-        if (_turn == WHITE && isThreatend(_Bking->getCol(), _Bking->getRow(), WHITE) || _turn == BLACK && isThreatend(_Wking->getCol(), _Wking->getRow(), BLACK))
-        {
-            std::cout << "other king threatened" << std::endl;
-            return 0;
-        }
-        std::cout << "in func" << std::endl;
+    if (myKing && isThreatend(myKing->getRow(), myKing->getCol(), player))
+    {
+        _board[srcRow][srcCol] = piece;
+        _board[dstRow][dstCol] = dstPiece;
+        piece->setCoor(srcRow, srcCol);
 
+        std::cout << "king under threat" << std::endl;
+        return 0;
+    }
+
+    delete dstPiece;
+
+    if (oppKing && isThreatend(oppKing->getRow(), oppKing->getCol(), (player == WHITE) ? BLACK : WHITE))
+    {
+        std::cout << "other king threatened" << std::endl;
+        return 2;
     }
 
     std::cout << "all is good" << std::endl;
-    return 0;
+    return 1;
 }
 
 void Board::switchTurn()
@@ -120,18 +131,15 @@ void Board::switchTurn()
 
 bool Board::isThreatend(int row, int col, int color)
 {
-    int i, j;
-    Piece* temp = nullptr;
-
-    for (i = 0; i < getBoardLen(); i++)
+    for (int i = 0; i < getBoardLen(); i++)
     {
-        for (j = 0; j < getBoardLen(); j++)
+        for (int j = 0; j < getBoardLen(); j++)
         {
-            temp = getPiece(i, j);
-            if (temp && temp->getPlayer() != color && temp->isThreatening(row, col)) return true;
+            Piece* temp = getPiece(i, j);
+            if (temp && temp->getPlayer() != color && temp->isThreatening(row, col))
+                return true;
         }
     }
-
     return false;
 }
 
@@ -140,9 +148,9 @@ void Board::printBoard() const
     std::cout << "\n   A B C D E F G H\n";
     std::cout << "  -----------------\n";
 
-    for (int row = 0; row < 8; row++)
+    for (int row = 7; row >= 0; row--)
     {
-        std::cout << 8 - row << " |";
+        std::cout << row + 1 << " |";
 
         for (int col = 0; col < 8; col++)
         {
@@ -150,10 +158,9 @@ void Board::printBoard() const
                 std::cout << ". ";
             else
                 std::cout << _board[row][col]->getSign() << " ";
-
         }
 
-        std::cout << "| " << 8 - row << "\n";
+        std::cout << "| " << row + 1 << "\n";
     }
 
     std::cout << "  -----------------\n";

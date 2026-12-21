@@ -43,12 +43,10 @@ int Piece::getPlayer() const
 {
 	if (_sign >= 'A' && _sign <= 'Z')
 	{
-		return WHITE; 
+		return WHITE;
 	}
-	else 
-	{
-		return BLACK;
-	}
+
+	return BLACK;
 }
 
 int Piece::getRow() const

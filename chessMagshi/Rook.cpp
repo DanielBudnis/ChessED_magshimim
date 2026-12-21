@@ -1,7 +1,7 @@
 #include "Board.h"
 #include "Rook.h"
 
-Rook::Rook(int player, int row, int col, Board* board) : Piece((player == WHITE) ? 'r' : 'R', row, col, board)
+Rook::Rook(int player, int row, int col, Board* board) : Piece((player == WHITE) ? 'R' : 'r', row, col, board)
 {
 }
 
