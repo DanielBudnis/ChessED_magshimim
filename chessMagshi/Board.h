@@ -28,7 +28,7 @@ public:
 	Board();
 	virtual ~Board(); 
 
-	int move(int srcCol, int srcRow, int dstCol, int dstRow); 
+	int move(int srcRow, int srcCol, int dstRow, int dstCol);
 	void switchTurn();
 	bool isThreatend(int row, int col); //TBD
 
