@@ -26,10 +26,10 @@ Board::Board()
     _board[7][7] = new Rook(BLACK, 7, 7, this);
 
     for (int col = 0; col < 8; col++)
-        _board[1][col] = new Pawn(BLACK, 1, col, this);
+        _board[6][col] = new Pawn(BLACK, 6, col, this);
 
     for (int col = 0; col < 8; col++)
-        _board[6][col] = new Pawn(WHITE, 6, col, this);
+        _board[1][col] = new Pawn(WHITE, 1, col, this);
 
     _board[0][0] = new Rook(WHITE, 0, 0, this);
     _board[0][1] = new Knight(WHITE, 0, 1, this);
@@ -59,32 +59,50 @@ Board::~Board()
 
 int Board::move(int srcRow, int srcCol, int dstRow, int dstCol)
 {
-    if (_turn != getPiece(srcRow, srcCol)->getPlayer())
+    if (getPiece(srcRow, srcCol) == nullptr)
     {
+        std::cout << "null" << std::endl;
         return 0;
     }
 
-    if (getPiece(srcRow, srcCol)->canMove(dstCol, dstRow))
+    std::cout << getPiece(srcRow, srcCol)->getPlayer() << std::endl;
+
+    if (getPiece(srcRow, srcCol) && _turn != getPiece(srcRow, srcCol)->getPlayer())
     {
+        std::cout << "wrong turn" << std::endl;
+        return 0;
+    }
+
+    if (getPiece(srcRow, srcCol)->canMove(dstRow, dstCol))
+    {
+        std::cout << "in func" << std::endl;
+
         _board[dstRow][dstCol] = _board[srcRow][srcCol];
+        _board[dstRow][dstCol]->setCoor(dstRow, dstCol);
         _board[srcRow][srcCol] = nullptr;
 
         //checking if king is threatened, then resetting 
-        if (_turn == WHITE && isThreatend(_Wking->getCol(), _Wking->getRow()) || _turn == BLACK && isThreatend(_Bking->getCol(), _Bking->getRow()))
+        if (_turn == WHITE && isThreatend(_Wking->getCol(), _Wking->getRow(), BLACK) || _turn == BLACK && isThreatend(_Bking->getCol(), _Bking->getRow(), WHITE))
         {
             _board[srcRow][srcCol] = _board[dstRow][dstCol];
+            _board[srcRow][srcCol]->setCoor(srcRow, srcCol);
             _board[dstRow][dstCol] = nullptr;
 
+            std::cout << "king under threat" << std::endl;
             return 0;
         }
 
         //checking if opposing king is threatened
-        if (_turn == WHITE && isThreatend(_Bking->getCol(), _Bking->getRow()) || _turn == BLACK && isThreatend(_Wking->getCol(), _Wking->getRow()))
+        if (_turn == WHITE && isThreatend(_Bking->getCol(), _Bking->getRow(), WHITE) || _turn == BLACK && isThreatend(_Wking->getCol(), _Wking->getRow(), BLACK))
         {
+            std::cout << "other king threatened" << std::endl;
             return 0;
         }
+        std::cout << "in func" << std::endl;
+
     }
 
+    std::cout << "all is good" << std::endl;
     return 0;
 }
 
@@ -100,21 +118,46 @@ void Board::switchTurn()
 	}
 }
 
-bool Board::isThreatend(int row, int col)
+bool Board::isThreatend(int row, int col, int color)
 {
-	int i, j;
-	Piece* temp = nullptr;
+    int i, j;
+    Piece* temp = nullptr;
 
-	for (i = 0; i < getBoardLen(); i++)
-	{
-		for (j = 0; j < getBoardLen(); j++)
-		{
-			temp = getPiece(i, j);
-			if (temp && temp->isThreatening(row, col)) return true;
-		}
-	}
+    for (i = 0; i < getBoardLen(); i++)
+    {
+        for (j = 0; j < getBoardLen(); j++)
+        {
+            temp = getPiece(i, j);
+            if (temp && temp->getPlayer() != color && temp->isThreatening(row, col)) return true;
+        }
+    }
 
-	return false;
+    return false;
+}
+
+void Board::printBoard() const
+{
+    std::cout << "\n   A B C D E F G H\n";
+    std::cout << "  -----------------\n";
+
+    for (int row = 0; row < 8; row++)
+    {
+        std::cout << 8 - row << " |";
+
+        for (int col = 0; col < 8; col++)
+        {
+            if (_board[row][col] == nullptr)
+                std::cout << ". ";
+            else
+                std::cout << _board[row][col]->getSign() << " ";
+
+        }
+
+        std::cout << "| " << 8 - row << "\n";
+    }
+
+    std::cout << "  -----------------\n";
+    std::cout << "   A B C D E F G H\n\n";
 }
 
 Piece* Board::getPiece(int row, int col) const

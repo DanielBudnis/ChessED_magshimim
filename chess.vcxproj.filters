@@ -45,6 +45,9 @@
     <ClCompile Include="chessmagshi\frontendfiles\stdafx.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="chessMagshi\main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="chessmagshi\Bishop.h">

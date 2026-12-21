@@ -30,7 +30,9 @@ public:
 
 	int move(int srcRow, int srcCol, int dstRow, int dstCol);
 	void switchTurn();
-	bool isThreatend(int row, int col); //TBD
+	bool isThreatend(int row, int col, int color);
+
+	void printBoard() const;
 
 	Piece* getPiece(int row, int col) const;
 	int getBoardLen() const;
