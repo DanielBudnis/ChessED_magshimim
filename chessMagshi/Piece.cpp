@@ -16,7 +16,7 @@ Piece::~Piece()
 bool Piece::canMove(int dstRow, int dstCol) const
 {
 	Piece* temp = getBoard()->getPiece(dstRow, dstCol);
-	return isThreatening(dstRow, dstCol) && (!temp || temp->getCol() != getCol()) && (temp->getPlayer() != getPlayer());
+	return isThreatening(dstRow, dstCol) && (!temp || temp->getCol() != getCol()) && (temp == nullptr || temp->getPlayer() != getPlayer());
 }
 
 bool Piece::isInBounds(int row, int col) const
@@ -27,6 +27,11 @@ bool Piece::isInBounds(int row, int col) const
 	}
 
 	return true;
+}
+
+void Piece::setCoor(int row, int col) {
+	_row = row;
+	_col = col;
 }
 
 char Piece::getSign() const
@@ -44,7 +49,6 @@ int Piece::getPlayer() const
 	{
 		return BLACK;
 	}
-	return 0;
 }
 
 int Piece::getRow() const
