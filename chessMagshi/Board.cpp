@@ -1,3 +1,9 @@
+#include "Pawn.h"
+#include "Rook.h"
+#include "Bishop.h"
+#include "Knight.h"
+#include "King.h"
+#include "Queen.h"
 #include "Board.h"
 
 Board::Board()
@@ -55,7 +61,7 @@ int Board::move(int srcCol, int srcRow, int dstCol, int dstRow)
 {
     if (_turn != getPiece(srcRow, srcCol)->getPlayer())
     {
-        return;
+        return 0;
     }
 
     if (getPiece(srcRow, srcCol)->canMove(dstCol, dstRow))
@@ -69,17 +75,17 @@ int Board::move(int srcCol, int srcRow, int dstCol, int dstRow)
             _board[srcRow][srcCol] = _board[dstRow][dstCol];
             _board[dstRow][dstCol] = nullptr;
 
-            return;
+            return 0;
         }
 
         //checking if opposing king is threatened
         if (_turn == WHITE && isThreatend(_Bking->getCol(), _Bking->getRow()) || _turn == BLACK && isThreatend(_Wking->getCol(), _Wking->getRow()))
         {
-            return;
+            return 0;
         }
     }
 
-    return;
+    return 0;
 }
 
 void Board::switchTurn()

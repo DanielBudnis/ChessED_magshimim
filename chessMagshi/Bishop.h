@@ -2,6 +2,8 @@
 
 #include "Piece.h"
 
+class Piece;
+
 class Bishop : virtual public Piece
 {
 public:

@@ -1,4 +1,5 @@
 #include "Piece.h"
+#include "Board.h"
 
 Piece::Piece(char sign, int row, int col, Board* board)
 {
