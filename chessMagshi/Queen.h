@@ -3,6 +3,8 @@
 #include "Rook.h"
 #include "Bishop.h"
 
+class Piece;
+
 class Queen : virtual public Rook, virtual public Bishop
 {
 public:

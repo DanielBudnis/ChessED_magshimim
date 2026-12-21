@@ -1,3 +1,4 @@
+#include "Board.h"
 #include "King.h"
 
 King::King(int player, int row, int col, Board* board) : Piece((player == WHITE) ? 'k' : 'K', row, col, board)

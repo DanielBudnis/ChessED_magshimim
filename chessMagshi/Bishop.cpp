@@ -1,4 +1,6 @@
+#include "Board.h"
 #include "Bishop.h"
+
 
 Bishop::Bishop(int player, int row, int col, Board* board) : Piece((player == WHITE) ? 'b' : 'B', row, col, board)
 {
