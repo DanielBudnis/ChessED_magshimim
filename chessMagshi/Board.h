@@ -32,9 +32,9 @@ public:
 	void move(int srcCol, int srcRow, int dstCol, int dstRow); //TBD
 	std::string prepMsg() const; //TBD
 	void switchTurn();
-	bool isThreatend(int col, int row); //TBD
+	bool isThreatend(int row, int col); //TBD
 
-	Piece* getPiece(int col, int row) const;
+	Piece* getPiece(int row, int col) const;
 	int getBoardLen() const;
 	int getTurn() const;
 
