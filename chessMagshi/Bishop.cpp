@@ -2,7 +2,7 @@
 #include "Bishop.h"
 
 
-Bishop::Bishop(int player, int row, int col, Board* board) : Piece((player == WHITE) ? 'b' : 'B', row, col, board)
+Bishop::Bishop(int player, int row, int col, Board* board) : Piece((player == WHITE) ? 'B' : 'b', row, col, board)
 {
 }
 
@@ -10,55 +10,32 @@ Bishop::~Bishop()
 {
 }
 
-//checks if the path is clear
 bool Bishop::isThreatening(int dstRow, int dstCol) const
 {
 	int deltaCol = dstCol - getCol(), deltaRow = dstRow - getRow();
-	int cMod = 0, rMod = 0; //modifier to save which direction we are going
-	int i = 0;
-
-	if (isDiagonal(dstRow, dstCol))
-	{
-		if (deltaRow > 0)
-		{
-			rMod = 1;
-		}
-		else
-		{
-			rMod = -1;
-		}
-		if (deltaCol > 0)
-		{
-			cMod = 1;
-		}
-		else 
-		{
-			cMod = -1;
-		}
-
-		for (i; i * rMod < deltaRow * rMod; i++)
-		{
-			if (getBoard()->getPiece(getRow() + i * rMod, getCol() + i * cMod) != nullptr)
-			{
-				return false;
-			}
-		}
-
-		return true;
-	}
-	else
+	if (!isDiagonal(dstRow, dstCol) || (deltaRow == 0 && deltaCol == 0))
 	{
 		return false;
 	}
+
+	int rMod = (deltaRow > 0) ? 1 : -1;
+	int cMod = (deltaCol > 0) ? 1 : -1;
+	int steps = std::abs(deltaRow);
+
+	for (int i = 1; i < steps; i++)
+	{
+		if (getBoard()->getPiece(getRow() + i * rMod, getCol() + i * cMod) != nullptr)
+		{
+			return false;
+		}
+	}
+
+	return true;
 }
 
 bool Bishop::isDiagonal(int dstRow, int dstCol) const
 {
-	//checking if is diagonal and in bounds
-	if (std::abs(dstRow - getRow()) == std::abs(dstCol - getCol()) && isInBounds(dstCol, dstRow))
-	{
-		return true;
-	}
-
-	return false;
+	int dRow = std::abs(dstRow - getRow());
+	int dCol = std::abs(dstCol - getCol());
+	return dRow == dCol && dRow > 0 && isInBounds(dstRow, dstCol);
 }

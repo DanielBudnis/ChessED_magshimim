@@ -26,8 +26,6 @@ int main()
 		std::cin >> dstRow;
 		dstRow--;
 
-		board.switchTurn();
-
 		board.move(srcRow, srcCol, dstRow, dstCol);
 
 	}
