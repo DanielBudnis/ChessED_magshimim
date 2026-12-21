@@ -100,7 +100,7 @@ void Board::switchTurn()
 	}
 }
 
-bool Board::isThreatend(int col, int row)
+bool Board::isThreatend(int row, int col)
 {
 	int i, j;
 	Piece* temp = nullptr;
@@ -110,14 +110,14 @@ bool Board::isThreatend(int col, int row)
 		for (j = 0; j < getBoardLen(); j++)
 		{
 			temp = getPiece(i, j);
-			if (temp && temp->isThreatening(col, row)) return true;
+			if (temp && temp->isThreatening(row, col)) return true;
 		}
 	}
 
 	return false;
 }
 
-Piece* Board::getPiece(int col, int row) const
+Piece* Board::getPiece(int row, int col) const
 {
 	if (row >= getBoardLen() || row < 0 || col >= getBoardLen() || col < 0) return nullptr;
 	return _board[row][col];
