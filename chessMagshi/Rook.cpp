@@ -9,14 +9,14 @@ Rook::~Rook()
 }
 
 //if path is clear
-bool Rook::isThreatening(int dstCol, int dstRow) const
+bool Rook::isThreatening(int dstRow, int dstCol) const
 {
 	int deltaCol = dstCol - getCol(), deltaRow = dstRow - getRow();
 	int cMod = 0, rMod = 0; //modifier to save which direction we are going
 	int i = 0;
 
 	//if we moved in one direction we didnt move in the other
-	if (isStraight(dstCol, dstRow))
+	if (isStraight(dstRow, dstCol))
 	{
 		if (deltaRow > 0)
 		{
@@ -53,12 +53,12 @@ bool Rook::isThreatening(int dstCol, int dstRow) const
 	return false;
 }
 
-bool Rook::isStraight(int dstCol, int dstRow) const
+bool Rook::isStraight(int dstRow, int dstCol) const
 {
 	int deltaCol = dstCol - getCol(), deltaRow = dstRow - getRow();
 
 	//checking if is diagonal and in bounds
-	if ((deltaCol == 0 && deltaRow != 0 || deltaCol != 0 && deltaRow == 0) && isInBounds(dstCol, dstRow))
+	if ((deltaCol == 0 && deltaRow != 0 || deltaCol != 0 && deltaRow == 0) && isInBounds(dstRow, dstCol))
 	{
 		return true;
 	}

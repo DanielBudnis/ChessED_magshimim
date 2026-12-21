@@ -8,8 +8,8 @@ public:
 	Pawn(int player, int row, int col, Board* board);
 	virtual ~Pawn(); //TBD
 
-	virtual bool canMove(int dstCol, int dstRow) const override; //TBD
-	virtual bool isThreatening(int dstCol, int dstRow) const override ; //TBD: in progress
+	virtual bool canMove(int dstRow, int dstCol) const override; //TBD
+	virtual bool isThreatening(int dstRow, int dstCol) const override;
 
 	bool getMoved() const;
 
