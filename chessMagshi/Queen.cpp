@@ -8,7 +8,7 @@ Queen::~Queen()
 {
 }
 
-bool Queen::isThreatening(int dstCol, int dstRow) const
+bool Queen::isThreatening(int dstRow, int dstCol) const
 {
-	return Rook::isThreatening(dstCol, dstRow) || Bishop::isThreatening(dstCol, dstRow);
+	return Rook::isThreatening(dstRow, dstCol) || Bishop::isThreatening(dstRow, dstCol);
 }

@@ -131,29 +131,71 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="chessmagshi\Bishop.cpp" />
-    <ClCompile Include="chessmagshi\Board.cpp" />
-    <ClCompile Include="chessmagshi\frontendfiles\Source.cpp" />
-    <ClCompile Include="chessmagshi\frontendfiles\stdafx.cpp" />
-    <ClCompile Include="chessmagshi\King.cpp" />
-    <ClCompile Include="chessmagshi\Knight.cpp" />
-    <ClCompile Include="chessmagshi\Pawn.cpp" />
-    <ClCompile Include="chessmagshi\Piece.cpp" />
-    <ClCompile Include="chessmagshi\Queen.cpp" />
-    <ClCompile Include="chessmagshi\Rook.cpp" />
+    <ClCompile Include="chessmagshi\Bishop.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="chessmagshi\Board.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="chessmagshi\frontendfiles\Source.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="chessmagshi\frontendfiles\stdafx.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="chessmagshi\King.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="chessmagshi\Knight.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="chessmagshi\Pawn.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="chessmagshi\Piece.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="chessmagshi\Queen.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="chessmagshi\Rook.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="chessmagshi\Bishop.h" />
-    <ClInclude Include="chessmagshi\Board.h" />
-    <ClInclude Include="chessmagshi\frontendfiles\Pipe.h" />
-    <ClInclude Include="chessmagshi\frontendfiles\stdafx.h" />
-    <ClInclude Include="chessmagshi\frontendfiles\targetver.h" />
-    <ClInclude Include="chessmagshi\King.h" />
-    <ClInclude Include="chessmagshi\Knight.h" />
-    <ClInclude Include="chessmagshi\Pawn.h" />
-    <ClInclude Include="chessmagshi\Piece.h" />
-    <ClInclude Include="chessmagshi\Queen.h" />
-    <ClInclude Include="chessmagshi\Rook.h" />
+    <ClInclude Include="chessmagshi\Bishop.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="chessmagshi\Board.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="chessmagshi\frontendfiles\Pipe.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="chessmagshi\frontendfiles\stdafx.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="chessmagshi\frontendfiles\targetver.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="chessmagshi\King.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="chessmagshi\Knight.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="chessmagshi\Pawn.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="chessmagshi\Piece.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="chessmagshi\Queen.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="chessmagshi\Rook.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClInclude>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

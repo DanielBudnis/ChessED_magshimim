@@ -9,12 +9,12 @@ Pawn::~Pawn()
 {
 }
 
-bool Pawn::canMove(int dstCol, int dstRow) const
+bool Pawn::canMove(int dstRow, int dstCol) const
 {
 	int deltaX = std::abs(getCol() - dstCol);
 	int deltaY = getRow() - dstRow;
 
-	if (!isInBounds(dstCol, dstRow)) return false;
+	if (!isInBounds(dstRow, dstCol)) return false;
 	else if (deltaX) return false;
 	else if ((deltaY >= 0 && getCol() == WHITE) || (deltaY <= 0)) return false;
 	else if (getMoved()) if (std::abs(deltaY) <= 2) return true;
@@ -23,13 +23,13 @@ bool Pawn::canMove(int dstCol, int dstRow) const
 	return false;
 }
 
-bool Pawn::isThreatening(int dstCol, int dstRow) const
+bool Pawn::isThreatening(int dstRow, int dstCol) const
 {
 	bool ans = false;
 	int mod;
 
 	//checking in range
-	if (!isInBounds(dstCol, dstRow))
+	if (!isInBounds(dstRow, dstCol))
 	{
 		return false;
 	}

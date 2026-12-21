@@ -8,7 +8,7 @@ public:
 	Bishop(int player, int row, int col, Board* board);
 	virtual ~Bishop();
 
-	virtual bool isThreatening(int dstCol, int dstRow)  const override;
+	virtual bool isThreatening(int dstRow, int dstCol) const override;
 
-	bool isDiagonal(int dstCol, int dstRow) const;
+	bool isDiagonal(int dstRow, int dstCol) const;
 };

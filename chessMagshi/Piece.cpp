@@ -12,13 +12,13 @@ Piece::~Piece()
 {
 }
 
-bool Piece::canMove(int dstCol, int dstRow) const
+bool Piece::canMove(int dstRow, int dstCol) const
 {
-	Piece* temp = getBoard()->getPiece(dstCol, dstRow);
-	return isThreatening(dstCol, dstRow) && (!temp || temp->getCol() != getCol()) && (temp->getPlayer() != getPlayer());
+	Piece* temp = getBoard()->getPiece(dstRow, dstCol);
+	return isThreatening(dstRow, dstCol) && (!temp || temp->getCol() != getCol()) && (temp->getPlayer() != getPlayer());
 }
 
-bool Piece::isInBounds(int col, int row) const
+bool Piece::isInBounds(int row, int col) const
 {
 	if (col > h || col < a || row > 8 || row < 1)
 	{

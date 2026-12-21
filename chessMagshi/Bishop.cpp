@@ -9,13 +9,13 @@ Bishop::~Bishop()
 }
 
 //checks if the path is clear
-bool Bishop::isThreatening(int dstCol, int dstRow) const
+bool Bishop::isThreatening(int dstRow, int dstCol) const
 {
 	int deltaCol = dstCol - getCol(), deltaRow = dstRow - getRow();
 	int cMod = 0, rMod = 0; //modifier to save which direction we are going
 	int i = 0;
 
-	if (isDiagonal(dstCol, dstRow))
+	if (isDiagonal(dstRow, dstCol))
 	{
 		if (deltaRow > 0)
 		{
@@ -50,7 +50,7 @@ bool Bishop::isThreatening(int dstCol, int dstRow) const
 	}
 }
 
-bool Bishop::isDiagonal(int dstCol, int dstRow) const
+bool Bishop::isDiagonal(int dstRow, int dstCol) const
 {
 	//checking if is diagonal and in bounds
 	if (std::abs(dstRow - getRow()) == std::abs(dstCol - getCol()) && isInBounds(dstCol, dstRow))

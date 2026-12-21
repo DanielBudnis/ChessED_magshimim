@@ -7,11 +7,11 @@ class Board;
 class Piece
 {
 public:
-	Piece(char sign, int row, int col, Board *board);
+	Piece(char sign, int row, int col, Board* board);
 	virtual ~Piece(); //TBD
 
-	virtual bool canMove(int dstCol, int dstRow) const; 
-	virtual bool isThreatening(int dstCol, int dstRow) const = 0;
+	virtual bool canMove(int dstRow, int dstCol) const;
+	virtual bool isThreatening(int dstRow, int dstCol) const = 0;
 	bool isInBounds(int col, int row) const;
 
 	char getSign() const;
