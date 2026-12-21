@@ -21,7 +21,7 @@ bool Piece::canMove(int dstRow, int dstCol) const
 
 bool Piece::isInBounds(int row, int col) const
 {
-	if (col > h || col < a || row > 8 || row < 1)
+	if (col >= _board->getBoardLen() || col < 0 || row >= _board->getBoardLen() || row < 0)
 	{
 		return false;
 	}

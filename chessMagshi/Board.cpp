@@ -60,6 +60,7 @@ Board::~Board()
 int Board::move(int srcRow, int srcCol, int dstRow, int dstCol)
 {
     Piece* piece = getPiece(srcRow, srcCol);
+
     if (piece == nullptr)
     {
         std::cout << "null" << std::endl;
@@ -88,6 +89,7 @@ int Board::move(int srcRow, int srcCol, int dstRow, int dstCol)
         return 0;
     }
 
+    switchTurn();
     _board[dstRow][dstCol] = piece;
     _board[srcRow][srcCol] = nullptr;
     piece->setCoor(dstRow, dstCol);
@@ -97,6 +99,7 @@ int Board::move(int srcRow, int srcCol, int dstRow, int dstCol)
 
     if (myKing && isThreatend(myKing->getRow(), myKing->getCol(), player))
     {
+        switchTurn();
         _board[srcRow][srcCol] = piece;
         _board[dstRow][dstCol] = dstPiece;
         piece->setCoor(srcRow, srcCol);
