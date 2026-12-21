@@ -29,12 +29,12 @@ public:
 	Board(); //TBD
 	virtual ~Board(); //TBD
 
-	void move(int srcRow, int srcCol, int dstRow, int dstCol); //TBD
+	void move(int srcCol, int srcRow, int dstCol, int dstRow); //TBD
 	std::string prepMsg() const; //TBD
 	void switchTurn();
-	bool isThreatend(int row, int col); //TBD
+	bool isThreatend(int col, int row); //TBD
 
-	Piece* getPiece(int row, int col) const;
+	Piece* getPiece(int col, int row) const;
 	int getBoardLen() const;
 	int getTurn() const;
 
