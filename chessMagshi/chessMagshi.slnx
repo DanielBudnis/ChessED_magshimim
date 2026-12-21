@@ -1,7 +1,0 @@
-<Solution>
-  <Configurations>
-    <Platform Name="x64" />
-    <Platform Name="x86" />
-  </Configurations>
-  <Project Path="chessMagshi.vcxproj" Id="4d2b7b74-262c-45b1-a33f-b65e501cda2a" />
-</Solution>
