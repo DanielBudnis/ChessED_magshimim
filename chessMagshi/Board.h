@@ -26,13 +26,12 @@ class Piece;
 class Board
 {
 public:
-	Board(); //TBD
-	virtual ~Board(); //TBD
+	Board();
+	virtual ~Board(); 
 
-	void move(int srcCol, int srcRow, int dstCol, int dstRow); //TBD
-	std::string prepMsg() const; //TBD
+	int move(int srcCol, int srcRow, int dstCol, int dstRow); 
 	void switchTurn();
-	bool isThreatend(int col, int row); //TBD
+	bool isThreatend(int col, int row);
 
 	Piece* getPiece(int col, int row) const;
 	int getBoardLen() const;
