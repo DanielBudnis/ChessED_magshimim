@@ -36,7 +36,6 @@ bool Bishop::isThreatening(int dstCol, int dstRow) const
 
 		for (i; i * rMod < deltaRow * rMod; i++)
 		{
-			//checking if there is a piece at target location
 			if (getBoard()->getPiece(getRow() + i * rMod, getCol() + i * cMod) != nullptr)
 			{
 				return false;
