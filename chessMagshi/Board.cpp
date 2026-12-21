@@ -51,7 +51,7 @@ Board::~Board()
     }
 }
 
-void Board::move(int srcCol, int srcRow, int dstCol, int dstRow)
+int Board::move(int srcCol, int srcRow, int dstCol, int dstRow)
 {
     if (_turn != getPiece(srcRow, srcCol)->getPlayer())
     {
@@ -63,16 +63,23 @@ void Board::move(int srcCol, int srcRow, int dstCol, int dstRow)
         _board[dstRow][dstCol] = _board[srcRow][srcCol];
         _board[srcRow][srcCol] = nullptr;
 
-        if (_turn == WHITE)
+        //checking if king is threatened, then resetting 
+        if (_turn == WHITE && isThreatend(_Wking->getCol(), _Wking->getRow()) || _turn == BLACK && isThreatend(_Bking->getCol(), _Bking->getRow()))
         {
-            isThreatend(_Wking->getCol(), _Wking->getRow());
+            _board[srcRow][srcCol] = _board[dstRow][dstCol];
+            _board[dstRow][dstCol] = nullptr;
+
+            return;
+        }
+
+        //checking if opposing king is threatened
+        if (_turn == WHITE && isThreatend(_Bking->getCol(), _Bking->getRow()) || _turn == BLACK && isThreatend(_Wking->getCol(), _Wking->getRow()))
+        {
+            return;
         }
     }
-}
 
-std::string Board::prepMsg() const
-{
-	return std::string();
+    return;
 }
 
 void Board::switchTurn()

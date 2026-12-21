@@ -26,11 +26,10 @@ class Piece;
 class Board
 {
 public:
-	Board(); //TBD
-	virtual ~Board(); //TBD
+	Board();
+	virtual ~Board(); 
 
-	void move(int srcCol, int srcRow, int dstCol, int dstRow); //TBD
-	std::string prepMsg() const; //TBD
+	int move(int srcCol, int srcRow, int dstCol, int dstRow); 
 	void switchTurn();
 	bool isThreatend(int row, int col); //TBD
 
