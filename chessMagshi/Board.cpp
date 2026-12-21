@@ -57,7 +57,7 @@ Board::~Board()
     }
 }
 
-int Board::move(int srcCol, int srcRow, int dstCol, int dstRow)
+int Board::move(int srcRow, int srcCol, int dstRow, int dstCol)
 {
     if (_turn != getPiece(srcRow, srcCol)->getPlayer())
     {
