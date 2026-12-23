@@ -39,7 +39,7 @@ bool Rook::isThreatening(int dstRow, int dstCol) const
 			}
 		}
 
-		for (i; i * rMod < deltaRow * rMod || i * cMod < deltaRow * cMod; i++)
+		for (i = 1; i * rMod < deltaRow * rMod || i * cMod < deltaRow * cMod; i++)
 		{
 			//checking if there is a piece at target location
 			if (getBoard()->getPiece(getRow() + i * rMod, getCol() + i * cMod) != nullptr)
@@ -48,7 +48,7 @@ bool Rook::isThreatening(int dstRow, int dstCol) const
 			}
 		}
 
-		
+		return true;
 	}
 
 	return false;

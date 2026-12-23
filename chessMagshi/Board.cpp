@@ -60,6 +60,7 @@ Board::~Board()
 int Board::move(int srcRow, int srcCol, int dstRow, int dstCol)
 {
     Piece* piece = getPiece(srcRow, srcCol);
+    int player = 0;
 
     if (piece == nullptr)
     {
@@ -67,8 +68,7 @@ int Board::move(int srcRow, int srcCol, int dstRow, int dstCol)
         return 0;
     }
 
-    int player = piece->getPlayer();
-    std::cout << player << std::endl;
+    player = piece->getPlayer();
 
     if (_turn != player)
     {

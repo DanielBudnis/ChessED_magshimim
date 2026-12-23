@@ -25,7 +25,7 @@ bool Pawn::canMove(int dstRow, int dstCol) const
         std::cout << "pawn 1" << std::endl;
         return false;
     }
-    else if (deltaX == 0) //does not work
+    else if (deltaX != 0) 
     {
         std::cout << "pawn 2" << std::endl;
         return false;
@@ -35,7 +35,7 @@ bool Pawn::canMove(int dstRow, int dstCol) const
         std::cout << "pawn 3" << std::endl;
         return false;
     }
-    else if (getBoard()->getPiece(dstRow, dstCol)->getPlayer()) //does not work 
+    else if (getBoard()->getPiece(dstRow, dstCol) != nullptr) 
     {
         std::cout << "pawn 4" << std::endl;
         return false;
