@@ -5,6 +5,8 @@
 #include <string.h>
 #include <chrono>
 
+#define MAP "rnbqkbnrpppppppp################################PPPPPPPPRNBQKBNR0"
+
 int main()
 {
 	srand(time_t(NULL));
@@ -12,6 +14,7 @@ int main()
 	Pipe p;
 	bool isConnect = p.connect();
 	std::string ans;
+	std::string msgFromGraphics;
 	char msgToGraphics[1024];
 
 	int srcCol, srcRow, dstCol, dstRow;
@@ -38,17 +41,12 @@ int main()
 		}
 	}
 
-	strcpy_s(msgToGraphics, "rnbqkbnrpppppppp################################PPPPPPPPRNBQKBNR0"); 
+	p.sendMessageToGraphics(MAP);
 
-	p.sendMessageToGraphics(msgToGraphics);
-
-	// get message from graphics
-	std::string msgFromGraphics = p.getMessageFromGraphics();
+	msgFromGraphics = p.getMessageFromGraphics();
 
 	while (gameRunning)
 	{
-		//Ex: e2e4 
-
 		if (msgFromGraphics == "quit")
 		{
 			break;
@@ -58,11 +56,6 @@ int main()
 		srcRow = msgFromGraphics[1] - '0' - 1;
 		dstCol = (msgFromGraphics[2] - 'a');
 		dstRow = msgFromGraphics[3] - '0' - 1;
-
-		std::cout << "src row:" << srcRow << std::endl;
-		std::cout << "src col:" << srcCol << std::endl;
-		std::cout << "dst row:" << dstRow << std::endl;
-		std::cout << "dst col:" << dstCol << std::endl;
 
 		try 
 		{
