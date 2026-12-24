@@ -1,11 +1,12 @@
 #pragma once
 #include <exception>
+#include "board.h"
 
-class ShapeException : public std::exception
+class SrcEmptyOrEnemyException : public std::exception
 {
 public:
 	const char* what() const noexcept override
 	{
-		return "This is a shape exception!\n";
+		return "Can't move the piece( or the void) in this square";
 	}
 };

@@ -62,38 +62,19 @@ int Board::move(int srcRow, int srcCol, int dstRow, int dstCol)
     Piece* piece = getPiece(srcRow, srcCol), *dstPiece = nullptr;
     int player = 0;
 
-    if (piece == nullptr)
-    {
-        std::cout << "null" << std::endl;
-        return E_SRC_NULL_OR_ENEMY;
-    }
+    if (piece == nullptr) throw SrcEmptyOrEnemyException();
 
     player = piece->getPlayer();
 
-    if (!piece->isInBounds(srcCol, srcRow) || !dstPiece->isInBounds(dstCol, dstRow))
-    {
-        return E_IN_BOUNDS;
-    }
+    if (!piece->isInBounds(srcCol, srcRow) || !piece->isInBounds(dstCol, dstRow)) throw BoundsException();
 
-    if (_turn != player)
-    {
-        std::cout << "wrong turn" << std::endl;
-        return E_SRC_NULL_OR_ENEMY; //same error for wrong src piece
-    }
-
+    if (_turn != player) throw SrcEmptyOrEnemyException(); 
+   
     dstPiece = getPiece(dstRow, dstCol);
     
-    if (dstPiece != nullptr && dstPiece->getPlayer() == player)
-    {
-        std::cout << "same color" << std::endl;
-        return E_DST_OWN;
-    }
+    if (dstPiece != nullptr && dstPiece->getPlayer() == player) throw SrcDstSameException();
 
-    if (!piece->canMove(dstRow, dstCol))
-    {
-        std::cout << "invalid move" << std::endl;
-        return E_MOVEMENT;
-    }
+    if (!piece->canMove(dstRow, dstCol)) throw IllegalMoveException();
 
     switchTurn();
     _board[dstRow][dstCol] = piece;
@@ -110,8 +91,7 @@ int Board::move(int srcRow, int srcCol, int dstRow, int dstCol)
         _board[dstRow][dstCol] = dstPiece;
         piece->setCoor(srcRow, srcCol);
 
-        std::cout << "king under threat" << std::endl;
-        return E_SELF_CHECK;
+        throw SelfCheckException();
     }
 
     delete dstPiece;

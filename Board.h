@@ -1,6 +1,12 @@
 #pragma once
 #include <iostream>
 #include "Piece.h"
+#include "BoundsException.h"
+#include "DstOwnPieceException.h"
+#include "IllegalMoveException.h"
+#include "SelfCheckException.h"
+#include "SrcDstSameException.h"
+#include "SrcEmptyOrEnemyException.h"
 
 #define BOARD_LEN 8
 
