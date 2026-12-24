@@ -3,6 +3,7 @@
 int main()
 {
 	int srcCol, srcRow, dstCol, dstRow;
+	int result;
 	bool gameRunning = true;
 	Board board;
 
@@ -26,7 +27,7 @@ int main()
 		std::cin >> dstRow;
 		dstRow--;
 
-		board.move(srcRow, srcCol, dstRow, dstCol);
+		result = board.move(srcRow, srcCol, dstRow, dstCol);
 
 	}
 

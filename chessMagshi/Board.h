@@ -16,6 +16,19 @@ enum BoardCol
 	a = 1, b, c, d, e, f, g, h
 };
 
+enum Codes
+{
+	S_GOOD_MOVE = 0,
+	S_CHECK,
+	E_SRC_NULL,
+	E_DST_OWN,
+	E_SELF_CHECK,
+	E_BOUNDS,
+	E_MOVEMENT,
+	E_SRC_DST_SAME,
+	S_CHECKMATE //not implemented yet...
+};
+
 class Piece;
 class Rook;
 class Bishop;

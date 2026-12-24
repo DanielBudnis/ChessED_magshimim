@@ -59,13 +59,18 @@ Board::~Board()
 
 int Board::move(int srcRow, int srcCol, int dstRow, int dstCol)
 {
-    Piece* piece = getPiece(srcRow, srcCol);
+    Piece* piece = getPiece(srcRow, srcCol), *dstPiece = nullptr;
     int player = 0;
+
+    if (!piece->isInBounds(srcCol, srcRow) || !dstPiece->isInBounds(dstCol, dstRow))
+    {
+        return E_BOUNDS;
+    }
 
     if (piece == nullptr)
     {
         std::cout << "null" << std::endl;
-        return 0;
+        return E_SRC_NULL;
     }
 
     player = piece->getPlayer();
@@ -73,20 +78,21 @@ int Board::move(int srcRow, int srcCol, int dstRow, int dstCol)
     if (_turn != player)
     {
         std::cout << "wrong turn" << std::endl;
-        return 0;
+        return E_SRC_NULL; //same error for wrong src piece
     }
 
-    Piece* dstPiece = getPiece(dstRow, dstCol);
+    dstPiece = getPiece(dstRow, dstCol);
+    
     if (dstPiece != nullptr && dstPiece->getPlayer() == player)
     {
         std::cout << "same color" << std::endl;
-        return 0;
+        return E_DST_OWN;
     }
 
     if (!piece->canMove(dstRow, dstCol))
     {
         std::cout << "invalid move" << std::endl;
-        return 0;
+        return E_MOVEMENT;
     }
 
     switchTurn();
@@ -105,7 +111,7 @@ int Board::move(int srcRow, int srcCol, int dstRow, int dstCol)
         piece->setCoor(srcRow, srcCol);
 
         std::cout << "king under threat" << std::endl;
-        return 0;
+        return E_SELF_CHECK;
     }
 
     delete dstPiece;
@@ -113,11 +119,11 @@ int Board::move(int srcRow, int srcCol, int dstRow, int dstCol)
     if (oppKing && isThreatend(oppKing->getRow(), oppKing->getCol(), (player == WHITE) ? BLACK : WHITE))
     {
         std::cout << "other king threatened" << std::endl;
-        return 2;
+        return S_CHECK;
     }
 
     std::cout << "all is good" << std::endl;
-    return 1;
+    return S_GOOD_MOVE;
 }
 
 void Board::switchTurn()
