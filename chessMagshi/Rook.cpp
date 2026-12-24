@@ -14,7 +14,7 @@ bool Rook::isThreatening(int dstRow, int dstCol) const
 {
 	int deltaCol = dstCol - getCol(), deltaRow = dstRow - getRow();
 	int cMod = 0, rMod = 0; //modifier to save which direction we are going
-	int i = 0;
+	int i = 1;
 
 	//if we moved in one direction we didnt move in the other
 	if (isStraight(dstRow, dstCol))
@@ -39,7 +39,10 @@ bool Rook::isThreatening(int dstRow, int dstCol) const
 			}
 		}
 
-		for (i = 1; i * rMod < deltaRow * rMod || i * cMod < deltaRow * cMod; i++)
+		deltaCol = std::abs(deltaCol);
+		deltaRow = std::abs(deltaRow);
+
+		for (i; i < deltaRow || i < deltaCol; i++)
 		{
 			//checking if there is a piece at target location
 			if (getBoard()->getPiece(getRow() + i * rMod, getCol() + i * cMod) != nullptr)
