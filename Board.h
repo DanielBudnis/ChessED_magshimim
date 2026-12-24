@@ -19,11 +19,11 @@ enum BoardCol
 	a = 1, b, c, d, e, f, g, h
 };
 
-enum Codes
+enum PipeCodes
 {
 	S_GOOD_MOVE = 0,
 	S_CHECK,
-	E_SRC_NULL,
+	E_SRC_NULL_OR_ENEMY,
 	E_DST_OWN,
 	E_SELF_CHECK,
 	E_IN_BOUNDS,
