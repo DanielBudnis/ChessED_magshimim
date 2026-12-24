@@ -19,16 +19,6 @@ bool Piece::canMove(int dstRow, int dstCol) const
 	return isThreatening(dstRow, dstCol) && (!temp || temp->getCol() != getCol()) && (temp == nullptr || temp->getPlayer() != getPlayer());
 }
 
-bool Piece::isInBounds(int row, int col) const
-{
-	if (col >= _board->getBoardLen() || col < 0 || row >= _board->getBoardLen() || row < 0)
-	{
-		return false;
-	}
-
-	return true;
-}
-
 void Piece::setCoor(int row, int col) {
 	_row = row;
 	_col = col;

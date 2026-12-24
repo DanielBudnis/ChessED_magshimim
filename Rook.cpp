@@ -62,7 +62,7 @@ bool Rook::isStraight(int dstRow, int dstCol) const
 	int deltaCol = dstCol - getCol(), deltaRow = dstRow - getRow();
 
 	//checking if is diagonal and in bounds
-	if ((deltaCol == 0 && deltaRow != 0 || deltaCol != 0 && deltaRow == 0) && isInBounds(dstRow, dstCol))
+	if ((deltaCol == 0 && deltaRow != 0 || deltaCol != 0 && deltaRow == 0) && getBoard()->isInBounds(dstRow, dstCol))
 	{
 		return true;
 	}

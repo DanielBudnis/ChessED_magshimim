@@ -37,5 +37,5 @@ bool Bishop::isDiagonal(int dstRow, int dstCol) const
 {
 	int dRow = std::abs(dstRow - getRow());
 	int dCol = std::abs(dstCol - getCol());
-	return dRow == dCol && dRow > 0 && isInBounds(dstRow, dstCol);
+	return dRow == dCol && dRow > 0 && getBoard()->isInBounds(dstRow, dstCol);
 }

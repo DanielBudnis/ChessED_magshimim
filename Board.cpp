@@ -62,17 +62,19 @@ int Board::move(int srcRow, int srcCol, int dstRow, int dstCol)
     Piece* piece = getPiece(srcRow, srcCol), *dstPiece = nullptr;
     int player = 0;
 
+    if (srcRow == dstRow && srcCol == dstCol) throw SrcDstSameException();
+
     if (piece == nullptr) throw SrcEmptyOrEnemyException();
 
     player = piece->getPlayer();
 
-    if (!piece->isInBounds(srcCol, srcRow) || !piece->isInBounds(dstCol, dstRow)) throw BoundsException();
+    if (!isInBounds(srcRow, srcCol) || !isInBounds(dstRow, dstCol)) throw BoundsException();
 
     if (_turn != player) throw SrcEmptyOrEnemyException(); 
    
     dstPiece = getPiece(dstRow, dstCol);
     
-    if (dstPiece != nullptr && dstPiece->getPlayer() == player) throw SrcDstSameException();
+    if (dstPiece != nullptr && dstPiece->getPlayer() == player) throw DstOwnPieceException();
 
     if (!piece->canMove(dstRow, dstCol)) throw IllegalMoveException();
 
@@ -118,7 +120,7 @@ void Board::switchTurn()
 	}
 }
 
-bool Board::isThreatend(int row, int col, int color)
+bool Board::isThreatend(int row, int col, int color) const
 {
     for (int i = 0; i < getBoardLen(); i++)
     {
@@ -130,6 +132,16 @@ bool Board::isThreatend(int row, int col, int color)
         }
     }
     return false;
+}
+
+bool Board::isInBounds(int row, int col) const
+{
+    if (getBoardLen() || col < 0 || row >= getBoardLen() || row < 0)
+    {
+        return false;
+    }
+
+    return true;
 }
 
 void Board::printBoard() const
