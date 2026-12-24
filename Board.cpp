@@ -59,7 +59,7 @@ Board::~Board()
 
 int Board::move(int srcRow, int srcCol, int dstRow, int dstCol)
 {
-    Piece* piece = getPiece(srcRow, srcCol), *dstPiece = nullptr;
+    Piece *piece = getPiece(srcRow, srcCol), *dstPiece, *myKing, *oppKing;
     int player = 0;
 
     if (srcRow == dstRow && srcCol == dstCol) throw SrcDstSameException();
@@ -83,8 +83,8 @@ int Board::move(int srcRow, int srcCol, int dstRow, int dstCol)
     _board[srcRow][srcCol] = nullptr;
     piece->setCoor(dstRow, dstCol);
 
-    Piece* myKing = (player == WHITE) ? _Wking : _Bking;
-    Piece* oppKing = (player == WHITE) ? _Bking : _Wking;
+    myKing = (player == WHITE) ? _Wking : _Bking;
+    oppKing = (player == WHITE) ? _Bking : _Wking;
 
     if (myKing && isThreatend(myKing->getRow(), myKing->getCol(), player))
     {
@@ -100,11 +100,9 @@ int Board::move(int srcRow, int srcCol, int dstRow, int dstCol)
 
     if (oppKing && isThreatend(oppKing->getRow(), oppKing->getCol(), (player == WHITE) ? BLACK : WHITE))
     {
-        std::cout << "other king threatened" << std::endl;
         return S_CHECK;
     }
 
-    std::cout << "all is good" << std::endl;
     return S_GOOD_MOVE;
 }
 
@@ -122,11 +120,12 @@ void Board::switchTurn()
 
 bool Board::isThreatend(int row, int col, int color) const
 {
+    Piece* temp;
     for (int i = 0; i < getBoardLen(); i++)
     {
         for (int j = 0; j < getBoardLen(); j++)
         {
-            Piece* temp = getPiece(i, j);
+            temp = getPiece(i, j);
             if (temp && temp->getPlayer() != color && temp->isThreatening(row, col))
                 return true;
         }
@@ -136,7 +135,7 @@ bool Board::isThreatend(int row, int col, int color) const
 
 bool Board::isInBounds(int row, int col) const
 {
-    if (getBoardLen() || col < 0 || row >= getBoardLen() || row < 0)
+    if (col >= getBoardLen() || col < 0 || row >= getBoardLen() || row < 0)
     {
         return false;
     }
@@ -170,8 +169,8 @@ void Board::printBoard() const
 
 Piece* Board::getPiece(int row, int col) const
 {
-	if (row >= getBoardLen() || row < 0 || col >= getBoardLen() || col < 0) return nullptr;
-	return _board[row][col];
+    if (!isInBounds(row, col)) throw BoundsException();
+    return _board[row][col];
 }
 
 int Board::getBoardLen() const
