@@ -59,25 +59,33 @@ int main()
 		dstCol = (msgFromGraphics[2] - 'a') + a;
 		dstRow = msgFromGraphics[3] - '0';
 
-		//board.printBoard();
+		std::cout << "src row:" << srcRow << std::endl;
+		std::cout << "src col:" << srcCol << std::endl;
+		std::cout << "dst row:" << dstRow << std::endl;
+		std::cout << "dst col:" << dstCol << std::endl;
 
-		/*std::cout << "source columb" << std::endl;
-		std::cin >> srcCol;
-		srcCol--;
-
-		std::cout << "source row" << std::endl;
-		std::cin >> srcRow;
-		srcRow--;
-
-		std::cout << "destination columb" << std::endl;
-		std::cin >> dstCol;
-		dstCol--;
-
-		std::cout << "destination row" << std::endl;
-		std::cin >> dstRow;
-		dstRow--;*/
-
-		result = board.move(srcRow, srcCol, dstRow, dstCol);
+		try 
+		{
+			result = board.move(srcRow, srcCol, dstRow, dstCol);
+		}
+		catch (const BoundsException& e) {
+			result = E_IN_BOUNDS;
+		}
+		catch (const DstOwnPieceException& e) {
+			result = E_DST_OWN;
+		}
+		catch (const IllegalMoveException& e) {
+			result = E_MOVEMENT;
+		}
+		catch (const SelfCheckException& e) {
+			result = E_SELF_CHECK;
+		}
+		catch (const SrcDstSameException& e) {
+			result = E_SRC_DST_SAME;
+		}
+		catch (const SrcEmptyOrEnemyException& e) {
+			result = E_SRC_NULL_OR_ENEMY;
+		}
 
 		msgToGraphics[0] = '0' + result;
 		msgToGraphics[1] = NULL;
