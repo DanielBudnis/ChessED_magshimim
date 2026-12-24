@@ -1,12 +1,11 @@
 #pragma once
 #include <exception>
-#include "board.h"
 
-class DstOwnPieceException : public std::exception
+class BoundsException : public std::exception
 {
 public:
-	int what() const noexcept override
+	const char* what() const noexcept override
 	{
-		return E_IN_BOUNDS;
+		return "You tried going out of bounds";
 	}
 };

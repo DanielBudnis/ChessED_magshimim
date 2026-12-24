@@ -92,7 +92,7 @@
     <ClInclude Include="DstOwnPieceException.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="IlegallMoveException.h">
+    <ClInclude Include="IllegalMoveException.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="SelfCheckException.h">

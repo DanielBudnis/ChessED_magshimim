@@ -5,8 +5,8 @@
 class SrcDstSameException : public std::exception
 {
 public:
-	int what() const noexcept override
+	const char* what() const noexcept override
 	{
-		return E_SRC_DST_SAME;
+		return "You tried going to the same space";
 	}
 };

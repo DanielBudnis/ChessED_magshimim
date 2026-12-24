@@ -40,7 +40,7 @@
     <ClInclude Include="Board.h" />
     <ClInclude Include="BoundsException.h" />
     <ClInclude Include="DstOwnPieceException.h" />
-    <ClInclude Include="IlegallMoveException.h" />
+    <ClInclude Include="IllegalMoveException.h" />
     <ClInclude Include="King.h" />
     <ClInclude Include="Knight.h" />
     <ClInclude Include="Pawn.h" />

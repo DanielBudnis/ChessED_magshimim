@@ -5,8 +5,8 @@
 class SrcEmptyOrEnemyException : public std::exception
 {
 public:
-	int what() const noexcept override
+	const char* what() const noexcept override
 	{
-		return E_SRC_NULL_OR_ENEMY;
+		return "Can't move the piece( or the void) in this square";
 	}
 };

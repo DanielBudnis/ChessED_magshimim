@@ -5,8 +5,8 @@
 class SelfCheckException : public std::exception
 {
 public:
-	int what() const noexcept override
+	const char* what() const noexcept override
 	{
-		return E_SELF_CHECK;
+		return "You resulted in a check to yourself";
 	}
 };
