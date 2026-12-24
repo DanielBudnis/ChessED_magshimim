@@ -52,7 +52,8 @@ public:
 
 	int move(int srcRow, int srcCol, int dstRow, int dstCol);
 	void switchTurn();
-	bool isThreatend(int row, int col, int color);
+	bool isThreatend(int row, int col, int color) const;
+	bool isInBounds(int row, int col) const;
 
 	void printBoard() const;
 

@@ -20,7 +20,7 @@ bool Pawn::canMove(int dstRow, int dstCol) const
         std::cout << "pawn 0" << std::endl;
         return true;
     }
-    else if (!isInBounds(dstCol, dstRow)) 
+    else if (!getBoard()->isInBounds(dstCol, dstRow))
     {
         std::cout << "pawn 1" << std::endl;
         return false;
@@ -74,7 +74,7 @@ bool Pawn::isThreatening(int dstRow, int dstCol) const
         mod *= -1;
     }
 
-	if (!isInBounds(dstCol, dstRow))
+	if (!getBoard()->isInBounds(dstCol, dstRow))
     {
         return false;
     }

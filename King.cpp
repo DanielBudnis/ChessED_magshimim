@@ -14,5 +14,5 @@ bool King::isThreatening(int dstRow, int dstCol) const
 	int deltaX = std::abs(getCol() - dstCol);
 	int deltaY = std::abs(getRow() - dstRow);
 
-	return isInBounds(dstRow, dstCol) && (deltaX > 0 || deltaY > 0) && deltaX <= 1 && deltaY <= 1;
+	return getBoard()->isInBounds(dstRow, dstCol) && (deltaX > 0 || deltaY > 0) && deltaX <= 1 && deltaY <= 1;
 }

@@ -10,7 +10,6 @@ public:
 
 	virtual bool canMove(int dstRow, int dstCol) const;
 	virtual bool isThreatening(int dstRow, int dstCol) const = 0;
-	bool isInBounds(int col, int row) const;
 
 	void setCoor(int row, int col);
 

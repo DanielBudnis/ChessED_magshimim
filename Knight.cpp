@@ -14,5 +14,5 @@ bool Knight::isThreatening(int dstRow, int dstCol) const
 	int deltaX = std::abs(getCol() - dstCol);
 	int deltaY = std::abs(getRow() - dstRow);
 
-	return isInBounds(dstRow, dstCol) && ((deltaX == 2 && deltaY == 1) || (deltaX == 1 && deltaY == 2));
+	return getBoard()->isInBounds(dstRow, dstCol) && ((deltaX == 2 && deltaY == 1) || (deltaX == 1 && deltaY == 2));
 }
