@@ -38,6 +38,9 @@
   <ItemGroup>
     <ClInclude Include="Bishop.h" />
     <ClInclude Include="Board.h" />
+    <ClInclude Include="BoundsException.h" />
+    <ClInclude Include="DstOwnPieceException.h" />
+    <ClInclude Include="IlegallMoveException.h" />
     <ClInclude Include="King.h" />
     <ClInclude Include="Knight.h" />
     <ClInclude Include="Pawn.h" />
@@ -45,6 +48,8 @@
     <ClInclude Include="Pipe.h" />
     <ClInclude Include="Queen.h" />
     <ClInclude Include="Rook.h" />
+    <ClInclude Include="SelfCheckException.h" />
+    <ClInclude Include="SrcDstSameException.h" />
     <ClInclude Include="SrcEmptyOrEnemyException.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="targetver.h" />
