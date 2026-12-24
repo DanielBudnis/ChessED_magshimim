@@ -54,10 +54,10 @@ int main()
 			break;
 		}
 
-		srcCol = (msgFromGraphics[0] - 'a') + a;
-		srcRow = msgFromGraphics[1] - '0';
-		dstCol = (msgFromGraphics[2] - 'a') + a;
-		dstRow = msgFromGraphics[3] - '0';
+		srcCol = (msgFromGraphics[0] - 'a');
+		srcRow = msgFromGraphics[1] - '0' - 1;
+		dstCol = (msgFromGraphics[2] - 'a');
+		dstRow = msgFromGraphics[3] - '0' - 1;
 
 		std::cout << "src row:" << srcRow << std::endl;
 		std::cout << "src col:" << srcCol << std::endl;

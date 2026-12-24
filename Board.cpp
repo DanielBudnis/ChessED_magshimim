@@ -136,7 +136,7 @@ bool Board::isThreatend(int row, int col, int color) const
 
 bool Board::isInBounds(int row, int col) const
 {
-    if (getBoardLen() || col < 0 || row >= getBoardLen() || row < 0)
+    if (col >= getBoardLen() || col < 0 || row >= getBoardLen() || row < 0)
     {
         return false;
     }
@@ -170,8 +170,8 @@ void Board::printBoard() const
 
 Piece* Board::getPiece(int row, int col) const
 {
-	if (row >= getBoardLen() || row < 0 || col >= getBoardLen() || col < 0) return nullptr;
-	return _board[row][col];
+    if (!isInBounds(row, col)) throw BoundsException();
+    return _board[row][col];
 }
 
 int Board::getBoardLen() const
