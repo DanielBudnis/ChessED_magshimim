@@ -2,8 +2,11 @@
 #include <iostream>
 #include "Piece.h"
 
-
 #define BOARD_LEN 8
+
+using std::cout;
+using std::endl;
+using std::string;
 
 enum Player
 {
@@ -23,7 +26,7 @@ enum Codes
 	E_SRC_NULL,
 	E_DST_OWN,
 	E_SELF_CHECK,
-	E_BOUNDS,
+	E_IN_BOUNDS,
 	E_MOVEMENT,
 	E_SRC_DST_SAME,
 	S_CHECKMATE //not implemented yet...

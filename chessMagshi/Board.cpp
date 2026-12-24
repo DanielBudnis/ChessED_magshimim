@@ -62,11 +62,6 @@ int Board::move(int srcRow, int srcCol, int dstRow, int dstCol)
     Piece* piece = getPiece(srcRow, srcCol), *dstPiece = nullptr;
     int player = 0;
 
-    if (!piece->isInBounds(srcCol, srcRow) || !dstPiece->isInBounds(dstCol, dstRow))
-    {
-        return E_BOUNDS;
-    }
-
     if (piece == nullptr)
     {
         std::cout << "null" << std::endl;
@@ -74,6 +69,11 @@ int Board::move(int srcRow, int srcCol, int dstRow, int dstCol)
     }
 
     player = piece->getPlayer();
+
+    if (!piece->isInBounds(srcCol, srcRow) || !dstPiece->isInBounds(dstCol, dstRow))
+    {
+        return E_IN_BOUNDS;
+    }
 
     if (_turn != player)
     {
