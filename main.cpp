@@ -40,6 +40,8 @@ int main()
 
 	strcpy_s(msgToGraphics, "rnbqkbnrpppppppp################################PPPPPPPPRNBQKBNR0"); 
 
+	p.sendMessageToGraphics(msgToGraphics);
+
 	// get message from graphics
 	std::string msgFromGraphics = p.getMessageFromGraphics();
 
@@ -47,15 +49,15 @@ int main()
 	{
 		//Ex: e2e4 
 
-		if (msgFromGraphics != "quit")
+		if (msgFromGraphics == "quit")
 		{
 			break;
 		}
 
 		srcCol = (msgFromGraphics[0] - 'a') + a;
-		srcRow = (msgFromGraphics[1] - 'a') + a;
+		srcRow = msgFromGraphics[1] - '0';
 		dstCol = (msgFromGraphics[2] - 'a') + a;
-		dstRow = (msgFromGraphics[3] - 'a') + a;
+		dstRow = msgFromGraphics[3] - '0';
 
 		//board.printBoard();
 
@@ -77,7 +79,7 @@ int main()
 
 		result = board.move(srcRow, srcCol, dstRow, dstCol);
 
-		msgToGraphics[0] = (char)(result);
+		msgToGraphics[0] = '0' + result;
 		msgToGraphics[1] = NULL;
 
 		p.sendMessageToGraphics(msgToGraphics);
