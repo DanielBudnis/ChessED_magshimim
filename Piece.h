@@ -6,7 +6,7 @@ class Piece
 {
 public:
 	Piece(char sign, int row, int col, Board* board);
-	virtual ~Piece(); //TBD
+	virtual ~Piece();
 
 	virtual bool canMove(int dstRow, int dstCol) const;
 	virtual bool isThreatening(int dstRow, int dstCol) const = 0;

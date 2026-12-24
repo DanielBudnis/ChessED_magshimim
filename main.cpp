@@ -61,22 +61,22 @@ int main()
 		{
 			result = board.move(srcRow, srcCol, dstRow, dstCol);
 		}
-		catch (const BoundsException& e) {
+		catch (const BoundsException&) {
 			result = E_IN_BOUNDS;
 		}
-		catch (const DstOwnPieceException& e) {
+		catch (const DstOwnPieceException&) {
 			result = E_DST_OWN;
 		}
-		catch (const IllegalMoveException& e) {
+		catch (const IllegalMoveException&) {
 			result = E_MOVEMENT;
 		}
-		catch (const SelfCheckException& e) {
+		catch (const SelfCheckException&) {
 			result = E_SELF_CHECK;
 		}
-		catch (const SrcDstSameException& e) {
+		catch (const SrcDstSameException&) {
 			result = E_SRC_DST_SAME;
 		}
-		catch (const SrcEmptyOrEnemyException& e) {
+		catch (const SrcEmptyOrEnemyException&) {
 			result = E_SRC_NULL_OR_ENEMY;
 		}
 

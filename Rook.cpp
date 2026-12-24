@@ -19,6 +19,8 @@ bool Rook::isThreatening(int dstRow, int dstCol) const
 	//if we moved in one direction we didnt move in the other
 	if (isStraight(dstRow, dstCol))
 	{
+		std::cout << "is straight" << std::endl;
+
 		if (deltaRow > 0)
 		{
 			rMod = 1;
