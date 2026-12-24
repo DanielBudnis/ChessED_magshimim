@@ -79,6 +79,12 @@ int main()
 
 		result = board.move(srcRow, srcCol, dstRow, dstCol);
 
+		std::cout << "src row:" << srcRow << std::endl;
+		std::cout << "src col:" << srcCol << std::endl;
+		std::cout << "dst row:" << dstRow << std::endl;
+		std::cout << "dst col:" << dstCol << std::endl;
+
+
 		msgToGraphics[0] = '0' + result;
 		msgToGraphics[1] = NULL;
 

@@ -68,9 +68,10 @@ int Board::move(int srcRow, int srcCol, int dstRow, int dstCol)
         return E_SRC_NULL_OR_ENEMY;
     }
 
+    dstPiece = getPiece(dstRow, dstCol);
     player = piece->getPlayer();
 
-    if (!piece->isInBounds(srcCol, srcRow) || !dstPiece->isInBounds(dstCol, dstRow))
+    if (!piece->isInBounds(srcCol, srcRow) || dstPiece != nullptr && !dstPiece->isInBounds(dstCol, dstRow))
     {
         return E_IN_BOUNDS;
     }
@@ -78,10 +79,8 @@ int Board::move(int srcRow, int srcCol, int dstRow, int dstCol)
     if (_turn != player)
     {
         std::cout << "wrong turn" << std::endl;
-        return E_SRC_NULL_OR_ENEMY; //same error for wrong src piece
+        return E_SRC_NULL_OR_ENEMY;
     }
-
-    dstPiece = getPiece(dstRow, dstCol);
     
     if (dstPiece != nullptr && dstPiece->getPlayer() == player)
     {
