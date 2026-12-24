@@ -65,7 +65,7 @@ int Board::move(int srcRow, int srcCol, int dstRow, int dstCol)
     if (piece == nullptr)
     {
         std::cout << "null" << std::endl;
-        return E_SRC_NULL;
+        return E_SRC_NULL_OR_ENEMY;
     }
 
     player = piece->getPlayer();
@@ -78,7 +78,7 @@ int Board::move(int srcRow, int srcCol, int dstRow, int dstCol)
     if (_turn != player)
     {
         std::cout << "wrong turn" << std::endl;
-        return E_SRC_NULL; //same error for wrong src piece
+        return E_SRC_NULL_OR_ENEMY; //same error for wrong src piece
     }
 
     dstPiece = getPiece(dstRow, dstCol);
