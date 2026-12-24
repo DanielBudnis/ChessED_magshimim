@@ -10,6 +10,26 @@
 
 #define BOARD_LEN 8
 
+#define BLACK_ROW 7
+#define BLACK_PAWN_ROW 6
+#define WHITE_PAWN_ROW 1
+#define WHITE_ROW 0
+
+#define FIRST_COL 0
+#define LAST_COL (BOARD_LEN - 1)
+
+#define KING_COL 4
+#define QUEEN_COL 3
+#define ROOK_LEFT_COL 0
+#define ROOK_RIGHT_COL 7
+#define BISHOP_LEFT_COL 2
+#define BISHOP_RIGHT_COL 5
+#define KNIGHT_LEFT_COL 1
+#define KNIGHT_RIGHT_COL 6
+
+#define WHITE_START_ROW WHITE_ROW
+#define BLACK_START_ROW BLACK_ROW
+
 using std::cout;
 using std::endl;
 using std::string;
@@ -48,14 +68,12 @@ class Board
 {
 public:
 	Board();
-	virtual ~Board(); 
+	virtual ~Board();
 
 	int move(int srcRow, int srcCol, int dstRow, int dstCol);
 	void switchTurn();
 	bool isThreatend(int row, int col, int color) const;
 	bool isInBounds(int row, int col) const;
-
-	void printBoard() const;
 
 	Piece* getPiece(int row, int col) const;
 	int getBoardLen() const;

@@ -16,7 +16,7 @@ Piece::~Piece()
 bool Piece::canMove(int dstRow, int dstCol) const
 {
 	Piece* temp = getBoard()->getPiece(dstRow, dstCol);
-	return isThreatening(dstRow, dstCol) && (!temp || temp->getCol() != getCol()) && (temp == nullptr || temp->getPlayer() != getPlayer());
+	return isThreatening(dstRow, dstCol) && (temp == nullptr || temp->getPlayer() != getPlayer());
 }
 
 void Piece::setCoor(int row, int col) {

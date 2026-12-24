@@ -3,7 +3,6 @@
 
 Pawn::Pawn(int player, int row, int col, Board* board) : Piece((player == WHITE) ? 'P' : 'p', row, col, board)
 {
-    _wasMoved = false;
 }
 
 Pawn::~Pawn()
@@ -14,35 +13,35 @@ bool Pawn::canMove(int dstRow, int dstCol) const
 {
     int deltaX = std::abs(getCol() - dstCol);
     int deltaY = dstRow - getRow();
-    int middleRow;
+    Piece* target = getBoard()->getPiece(dstRow, dstCol);
 
     if (!getBoard()->isInBounds(dstCol, dstRow))
     {
         return false;
     }
-    else if (deltaX == 1 && std::abs(deltaY) == 1)
-    {
-        return isThreatening(dstRow, dstCol) && getBoard()->getPiece(dstRow, dstCol) != nullptr;
-    }
     else if (deltaX != 0)
     {
+        if (isThreatening(dstRow, dstCol) && target != nullptr && target->getPlayer() != getPlayer())
+        {
+            return true;
+        }
         return false;
     }
-    else if ((getPlayer() == WHITE && deltaY <= 0) || (getPlayer() == BLACK && deltaY >= 0))
+    else if (getPlayer() == WHITE && deltaY <= 0 || getPlayer() == BLACK && deltaY >= 0)
     {
         return false;
     }
-    else if (getBoard()->getPiece(dstRow, dstCol) != nullptr)
+    else if (target != nullptr)
     {
         return false;
     }
-    else if (std::abs(deltaY) == 1)
+    else if (std::abs(deltaY) == SINGLE_MOVE)
     {
         return true;
     }
-    else if (!getMoved() && std::abs(deltaY) == 2)
+    else if (!wasMoved() && std::abs(deltaY) == DOUBLE_MOVE)
     {
-        middleRow = getRow() + deltaY / 2;
+        int middleRow = getRow() + deltaY / 2;
 
         return getBoard()->getPiece(middleRow, dstCol) == nullptr;
     }
@@ -52,18 +51,36 @@ bool Pawn::canMove(int dstRow, int dstCol) const
 
 bool Pawn::isThreatening(int dstRow, int dstCol) const
 {
-    int mod = (getPlayer() == WHITE) ? 1 : -1;
+    int mod = 1;
+
+    if (getPlayer() == WHITE && getRow() == WHITE_PAWN_ROW || getPlayer() == BLACK && getRow() == BLACK_PAWN_ROW)
+    {
+        mod += 1;
+    }
+
+    if (getPlayer() == WHITE)
+    {
+        mod *= 1;
+    }
+    else
+    {
+        mod *= -1;
+    }
 
     if (!getBoard()->isInBounds(dstCol, dstRow))
     {
         return false;
     }
+    else if (dstRow == getRow() + mod && (dstCol == getCol() + 1 || dstCol == getCol() - 1 || dstCol == getCol()))
+    {
+        return true;
+    }
 
-    return dstRow == getRow() + mod &&
-        (dstCol == getCol() + 1 || dstCol == getCol() - 1);
+    return false;
 }
 
-bool Pawn::getMoved() const
+bool Pawn::wasMoved() const
 {
-    return _wasMoved;
+    int startingRow = ((getPlayer() == WHITE) ? WHITE_PAWN_ROW : BLACK_PAWN_ROW);
+    return getRow() != startingRow;
 }
